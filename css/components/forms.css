@@ -1,0 +1,196 @@
+/* Form Components */
+
+.search-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.search-divider {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  margin: var(--space-sm) 0;
+}
+
+.search-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--stone);
+  z-index: 1;
+}
+
+.search-divider span {
+  background: var(--cream);
+  padding: 0 var(--space-md);
+  color: var(--coffee-medium);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  z-index: 2;
+}
+
+.city-search {
+  width: 100%;
+}
+
+.search-input-container {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.search-input {
+  flex: 1;
+  padding: var(--space-lg) var(--space-xl);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-xxl);
+  font-size: 1.1rem;
+  font-family: inherit;
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.9) 0%, 
+      rgba(254, 252, 249, 0.85) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--charcoal);
+  transition: all 0.5s var(--ease-smooth);
+  box-shadow: 
+    var(--shadow-soft),
+    var(--shadow-inset);
+  position: relative;
+  z-index: 10;
+  font-weight: var(--font-weight-medium);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: rgba(143, 164, 120, 0.6);
+  box-shadow: 
+    0 0 0 4px rgba(143, 164, 120, 0.15), 
+    var(--shadow-medium),
+    var(--shadow-inset);
+  transform: translateY(-4px) scale(1.02);
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.95) 0%, 
+      rgba(254, 252, 249, 0.9) 100%);
+}
+
+.search-input::placeholder {
+  color: var(--coffee-light);
+  font-weight: var(--font-weight-regular);
+  opacity: 0.8;
+}
+
+.popular-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+  justify-content: center;
+}
+
+.popular-label {
+  color: var(--coffee-medium);
+  font-size: 0.9rem;
+  margin-right: var(--space-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Diet Filters */
+.diet-filters {
+  width: 100%;
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.7) 0%, 
+      rgba(254, 252, 249, 0.8) 50%,
+      rgba(247, 243, 238, 0.9) 100%);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-xl);
+  box-shadow: 
+    var(--shadow-medium),
+    var(--shadow-inset);
+  position: relative;
+  z-index: 5;
+  opacity: 0;
+  animation: filterAppear 1.2s var(--ease-smooth) 1.5s forwards;
+}
+
+@keyframes filterAppear {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px) scale(0.95);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+  }
+}
+
+.filter-title {
+  color: var(--coffee-dark);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.filter-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.filter-option:hover {
+  background: var(--cream);
+}
+
+.diet-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sage);
+  cursor: pointer;
+}
+
+.filter-label {
+  color: var(--coffee-medium);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-option:has(.diet-checkbox:checked) {
+  background: var(--sage-light);
+  color: var(--warm-white);
+}
+
+.filter-option:has(.diet-checkbox:checked) .filter-label {
+  color: var(--warm-white);
+}

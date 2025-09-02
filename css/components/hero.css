@@ -1,0 +1,164 @@
+/* Hero Section Component */
+
+.hero {
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(168, 193, 150, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.8) 0%, 
+      rgba(247, 243, 238, 0.9) 40%,
+      rgba(240, 238, 235, 0.85) 100%);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  position: relative;
+  padding: var(--space-xxxl) 0;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 20%, rgba(143, 164, 120, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(212, 165, 116, 0.08) 0%, transparent 40%);
+  animation: heroFloat 25s ease-in-out infinite;
+  z-index: 0;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a67c5a' fill-opacity='0.03'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3Ccircle cx='37' cy='37' r='1'/%3E%3Ccircle cx='52' cy='22' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.6;
+  animation: patternMove 30s linear infinite;
+  z-index: 1;
+}
+
+@keyframes heroFloat {
+  0%, 100% { 
+    transform: translateY(0px) scale(1); 
+    opacity: 0.8;
+  }
+  25% { 
+    transform: translateY(-15px) scale(1.02); 
+    opacity: 1;
+  }
+  50% { 
+    transform: translateY(-10px) scale(0.98); 
+    opacity: 0.9;
+  }
+  75% { 
+    transform: translateY(-20px) scale(1.01); 
+    opacity: 0.95;
+  }
+}
+
+@keyframes patternMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(60px, 60px); }
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--font-weight-bold);
+  background: linear-gradient(135deg, 
+    var(--coffee-dark) 0%, 
+    var(--coffee-accent) 25%,
+    var(--sage-dark) 50%,
+    var(--coffee-medium) 75%,
+    var(--sage) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-md);
+  line-height: 1.1;
+  position: relative;
+  z-index: 2;
+  animation: gradientShift 4s ease-in-out infinite, titleFloat 6s ease-in-out infinite;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.02em;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes titleFloat {
+  0%, 100% { 
+    transform: translateY(0px); 
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  50% { 
+    transform: translateY(-5px); 
+    text-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  color: var(--coffee-medium);
+  margin-bottom: var(--space-xxl);
+  font-weight: var(--font-weight-regular);
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  animation: slideUpFade 1.2s var(--ease-smooth) 0.5s forwards;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.hero-subtitle::before {
+  content: '✨';
+  position: absolute;
+  left: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.hero-subtitle::after {
+  content: '✨';
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  animation: sparkle 2s ease-in-out infinite 1s;
+}
+
+@keyframes slideUpFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(40px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% { 
+    opacity: 0.4; 
+    transform: translateY(-50%) scale(0.8); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: translateY(-50%) scale(1.2); 
+  }
+}

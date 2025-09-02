@@ -1,0 +1,122 @@
+/* Responsive Design Utilities */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-sm);
+  }
+  
+  .hero-title {
+    font-size: clamp(2rem, 6vw, 2.5rem);
+  }
+  
+  .hero-subtitle {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+  }
+  
+  .search-input-container {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  
+  .popular-cities {
+    justify-content: flex-start;
+  }
+  
+  .popular-label {
+    width: 100%;
+    margin-bottom: var(--space-xs);
+    margin-right: 0;
+  }
+  
+  .places-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  
+  .header .container {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-lg);
+  }
+  
+  .nav {
+    order: 2;
+  }
+  
+  .modal-content {
+    margin: 5% auto;
+    width: 95%;
+    max-height: 90vh;
+  }
+  
+  .profile-stats {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  
+  .hero {
+    padding: var(--space-xxl) 0;
+  }
+  
+  .hero-subtitle::before,
+  .hero-subtitle::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: var(--space-lg) 0;
+  }
+  
+  .content-tabs {
+    padding: var(--space-md) 0;
+  }
+  
+  .section-title {
+    font-size: 1.25rem;
+  }
+  
+  .cta-button {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: 1rem;
+  }
+  
+  .diet-filters {
+    padding: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+  
+  .filter-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .place-image {
+    height: 180px;
+    font-size: 3rem;
+  }
+  
+  .nav-btn {
+    padding: var(--space-xs) var(--space-md);
+    font-size: 0.9rem;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+  }
+  
+  .coffee-icon {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .places-grid {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  }
+  
+  .hero {
+    padding: var(--space-xxxl) 0 calc(var(--space-xxxl) + var(--space-xl)) 0;
+  }
+}

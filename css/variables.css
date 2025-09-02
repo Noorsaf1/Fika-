@@ -1,0 +1,71 @@
+/* Swedish Fika Discovery Platform - CSS Variables */
+
+:root {
+  /* Nordic Forest Palette */
+  --forest-dark: #1a2f1a;
+  --forest-medium: #2d4a2d;
+  --forest-light: #4a6b4a;
+  --forest-accent: #5c7c5c;
+  --linen: #f5f2f0;
+  --linen-dark: #ede7e2;
+  --warm-white: #fefcfa;
+  --pure-white: #ffffff;
+  
+  /* Modern Nordic Neutrals */
+  --stone: #ddd6d1;
+  --slate: #4a5d6b;
+  --slate-light: #6b7f8d;
+  --slate-dark: #3a4c59;
+  --charcoal: #1e1e1e;
+  --soft-gray: #f7f4f2;
+  --mist: #efeae7;
+  
+  /* Unique Accent Colors */
+  --copper: #b87333;
+  --copper-light: #d4964a;
+  --sapphire: #1e3a8a;
+  --peach: #e8956d;
+  
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Enhanced Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-xxl: 4rem;
+  --space-xxxl: 6rem;
+  
+  /* Modern Border Radius */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-xxl: 36px;
+  
+  /* Premium Shadows & Effects */
+  --shadow-subtle: 0 1px 3px rgba(26, 26, 26, 0.08);
+  --shadow-soft: 0 4px 20px rgba(26, 26, 26, 0.06);
+  --shadow-medium: 0 8px 32px rgba(26, 26, 26, 0.08);
+  --shadow-large: 0 16px 48px rgba(26, 26, 26, 0.12);
+  --shadow-glassmorphism: 0 8px 32px rgba(255, 255, 255, 0.1);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  
+  /* Glassmorphism Effects */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --backdrop-blur: 20px;
+  
+  /* Animation Curves */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

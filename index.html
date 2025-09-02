@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Fika Upptäckt - Din Guide till Sveriges Bästa Fik</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="coffee-icon"></span>
+                Fika Upptäckt
+            </h1>
+            <button class="nav-btn" id="hamburgerBtn" aria-label="Öppna menyn" aria-expanded="false">
+                ☰
+            </button>
+            <nav class="nav" id="primaryNav">
+                <button class="nav-btn active" data-tab="discover">Upptäck</button>
+                <button class="nav-btn" data-tab="favorites">Favoriter</button>
+                <button class="nav-btn feedback-btn" id="openFeedbackBtn">📝 Feedback</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Main Content Tabs -->
+        <div class="content-tabs">
+            <!-- Discover Tab -->
+            <div class="tab-content active" id="discover-tab">
+                <!-- Hero Section - Only on Discover Tab -->
+                <section class="hero">
+                    <div class="container">
+                        <h2 class="hero-title">Hitta din perfekta fika</h2>
+                        <p class="hero-subtitle">Upptäck mysiga fikaställen i din närhet</p>
+                        
+                        <!-- Search Section -->
+                        <div class="search-section">
+                            <button class="cta-button" id="findFikaBtn">
+                                <span class="location-icon">📍</span>
+                                Hitta Fik Nära Mig
+                            </button>
+                            
+                            <div class="search-divider">
+                                <span>eller</span>
+                            </div>
+                            
+                            <div class="city-search">
+                                <div class="search-input-container">
+                                    <input type="text" 
+                                           id="citySearchInput" 
+                                           class="search-input" 
+                                           placeholder="Sök i stad (t.ex. Stockholm, Göteborg, Malmö...)"
+                                           autocomplete="off">
+                                    <button class="search-btn" id="citySearchBtn">
+                                        <span class="search-icon">🔍</span>
+                                        Sök
+                                    </button>
+                                </div>
+                                <div class="popular-cities">
+                                    <span class="popular-label">Populära städer:</span>
+                                    <button class="city-chip" data-city="Stockholm">Stockholm</button>
+                                    <button class="city-chip" data-city="Göteborg">Göteborg</button>
+                                    <button class="city-chip" data-city="Malmö">Malmö</button>
+                                    <button class="city-chip" data-city="Uppsala">Uppsala</button>
+                                    <button class="city-chip" data-city="Linköping">Linköping</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Diet Preferences Filter -->
+                            <div class="diet-filters">
+                                <h4 class="filter-title">🌱 Kostpreferenser</h4>
+                                <div class="filter-options">
+                                    <label class="filter-option">
+                                        <input type="checkbox" id="vegetarian" class="diet-checkbox">
+                                        <span class="filter-label">🥗 Vegetarisk</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="checkbox" id="vegan" class="diet-checkbox">
+                                        <span class="filter-label">🌱 Vegansk</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="checkbox" id="glutenfree" class="diet-checkbox">
+                                        <span class="filter-label">🌾 Glutenfri</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="checkbox" id="lactosefree" class="diet-checkbox">
+                                        <span class="filter-label">🥛 Laktosfri</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="checkbox" id="organic" class="diet-checkbox">
+                                        <span class="filter-label">🌿 Ekologisk</span>
+                                    </label>
+                                    <label class="filter-option">
+                                        <input type="checkbox" id="halal" class="diet-checkbox">
+                                        <span class="filter-label">🕌 Halal</span>
+                                    </label>
+                                </div>
+                                <button class="clear-filters-btn" id="clearFiltersBtn">Rensa filter</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Location Status -->
+                <div class="location-status" id="locationStatus" style="display: none;">
+                    <div class="container">
+                        <p class="status-text">📍 Din position: <span id="locationText">Söker...</span></p>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <!-- User Reviews -->
+                    <section class="recommendations">
+                        <h3 class="section-title">Vad Folk Tycker</h3>
+                        <div class="recommendation-card">
+                            <div class="ai-thinking" id="aiThinking" style="display: none;">
+                                <div class="thinking-animation">💭</div>
+                                <p>Laddar recensioner från besökare...</p>
+                            </div>
+                            <div class="ai-recommendation" id="aiRecommendation">
+                                <p>Aktivera platsdelning för att se vad andra besökare tycker om fikar i din närhet!</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Interactive Map -->
+                    <section class="map-section">
+                        <h3 class="section-title">Fik i Din Närhet</h3>
+                        <div id="map" class="map-container"></div>
+                    </section>
+
+                    <!-- Fika Places List -->
+                    <section class="places-section">
+                        <h3 class="section-title">Populära Fik</h3>
+                        <div class="places-grid" id="placesGrid">
+                            <!-- Places will be populated by JavaScript -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Favorites Tab -->
+            <div class="tab-content" id="favorites-tab">
+                <div class="container">
+                    <h3 class="section-title">Dina Favoriter</h3>
+                    <div class="favorites-list" id="favoritesList">
+                        <div class="empty-state">
+                            <span class="empty-icon">💝</span>
+                            <p>Inga favoriter än. Börja upptäcka fantastiska fik!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <!-- Fika Details Modal -->
+    <div class="modal" id="fikaModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedbackModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" id="closeFeedbackModal">&times;</span>
+            <div class="modal-body">
+                <h3 class="section-title" style="padding-left: 0; margin-bottom: 1rem;">Skicka Feedback</h3>
+                <p style="color: var(--slate-dark); margin-bottom: 1rem;">Vi uppskattar dina tankar. Hjälp oss bli bättre.</p>
+                <form id="feedbackForm" class="feedback-form" style="display: grid; gap: 0.75rem;">
+                    <div style="display: grid; gap: 0.5rem;">
+                        <label for="fbName" style="font-weight: var(--font-weight-medium); color: var(--charcoal);">Namn (valfritt)</label>
+                        <input id="fbName" name="name" type="text" class="search-input" placeholder="Ditt namn" />
+                    </div>
+                    <div style="display: grid; gap: 0.5rem;">
+                        <label for="fbEmail" style="font-weight: var(--font-weight-medium); color: var(--charcoal);">E-post (valfritt)</label>
+                        <input id="fbEmail" name="email" type="email" class="search-input" placeholder="din@mail.se" />
+                    </div>
+                    <div style="display: grid; gap: 0.5rem;">
+                        <label for="fbRating" style="font-weight: var(--font-weight-medium); color: var(--charcoal);">Betyg</label>
+                        <select id="fbRating" name="rating" class="search-input">
+                            <option value="5">5 - Fantastiskt</option>
+                            <option value="4">4 - Mycket bra</option>
+                            <option value="3">3 - Bra</option>
+                            <option value="2">2 - Ok</option>
+                            <option value="1">1 - Behöver förbättras</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; gap: 0.5rem;">
+                        <label for="fbMessage" style="font-weight: var(--font-weight-medium); color: var(--charcoal);">Meddelande</label>
+                        <textarea id="fbMessage" name="message" class="search-input" placeholder="Skriv din feedback här..." rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" id="submitFeedbackBtn">Skicka feedback</button>
+                </form>
+                <div id="feedbackSuccess" style="display:none; text-align:center; color: var(--charcoal); margin-top: 1rem;">Feedback har skickats! 💛</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
